@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<title>NOVA CORE</title>
+<style>
+:root{--bg:#0b0b10;--panel:#17171f;--orange:#ff8b2b;--muted:#a5a2aa;--line:#4d2a17}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#48220e 0,transparent 34%),linear-gradient(145deg,#111117,#08080c 70%);color:#f6f3f0;font-family:Tahoma,Arial,sans-serif;padding:calc(22px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.brand{font-size:13px;letter-spacing:4px;color:var(--orange);font-weight:800}
+.pill{border:1px solid #28583c;color:#8ce4a9;border-radius:30px;padding:7px 11px;font-size:10px;letter-spacing:1px}
+.hero{margin:48px 0 28px;text-align:left;direction:ltr}
+.eyebrow{color:var(--muted);font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(38px,12vw,58px);line-height:.98;margin:12px 0;color:var(--orange);letter-spacing:-2px}
+.clock{font-size:clamp(36px,10vw,50px);font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.date{font-size:12px;color:var(--muted);margin-top:5px}
+.panel{background:linear-gradient(145deg,#1b1a22,#121218);border:1px solid #39291f;border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 12px 35px #0005}
+.panel-title{font-size:12px;color:var(--orange);letter-spacing:2px;direction:ltr;text-align:left;margin:0 0 15px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
+button,a{font:inherit}
+.mode{border:1px solid #39343d;background:#24232b;color:#ddd;border-radius:12px;padding:12px 4px;font-size:12px}
+.mode.active{background:#4b260f;border-color:var(--orange);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{display:block;text-decoration:none;color:#fff;background:#24232b;border:1px solid #39343d;border-radius:16px;padding:16px 13px;min-height:90px}
+.tile b{display:block;font-size:14px}
+.tile small{display:block;color:var(--orange);font-size:10px;margin-top:8px;letter-spacing:1px;direction:ltr;text-align:right}
+.symbol{font-size:20px;color:var(--orange);display:block;margin-bottom:8px}
+.power{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;background:#211b19;color:#ffb36c;font-weight:bold}
+.note{font-size:11px;color:#777;text-align:center;line-height:1.8;margin-top:24px;direction:ltr;letter-spacing:1px}
+a:focus,button:focus{outline:2px solid var(--orange);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="brand">NOVA // CORE</div><div class="pill">● SYSTEM READY</div></header>
+<section class="hero">
+<div class="eyebrow">BARDIA'S GAMING DECK</div>
+<h1>CONTROL<br>CENTER</h1>
+<div class="clock" id="clock">--:--:--</div>
+<div class="date" id="date">LOADING LOCAL TIME</div>
+</section>
+<section class="panel">
+<h2 class="panel-title">SELECT PROFILE</h2>
+<div class="modes">
+<button class="mode active" data-mode="GAMING">GAMING</button>
+<button class="mode" data-mode="DAILY">DAILY</button>
+<button class="mode" data-mode="FOCUS">FOCUS</button>
+</div>
+</section>
+<section class="panel">
+<h2 class="panel-title">QUICK LAUNCH</h2>
+<div class="grid">
+<a class="tile" href="https://www.youtube.com/"><span class="symbol">▶</span><b>YouTube</b><small>STREAMS & VIDEOS</small></a>
+<a class="tile" href="https://www.minecraft.net/"><span class="symbol">▦</span><b>Minecraft</b><small>BUILD & EXPLORE</small></a>
+<a class="tile" href="https://www.google.com/"><span class="symbol">⌕</span><b>Search</b><small>GOOGLE</small></a>
+<a class="tile" href="https://www.nasa.gov/"><span class="symbol">✦</span><b>NASA</b><small>SPACE & SCIENCE</small></a>
+</div>
+</section>
+<section class="panel">
+<h2 class="panel-title">NOVA STATUS</h2>
+<button class="power" id="power">NOVA POWER • ACTIVE</button>
+</section>
+<div class="note">BLACK / ORANGE EDITION<br>DESIGNED BY NOVA • FOR BARDIA</div>
+<script>
+function updateClock(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});document.getElementById('date').textContent=d.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase()}
+updateClock();setInterval(updateClock,1000);
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+const p=document.getElementById('power');p.addEventListener('click',()=>{const active=p.textContent.includes('ACTIVE');p.textContent=active?'NOVA POWER • STANDBY':'NOVA POWER • ACTIVE';p.style.opacity=active?'.65':'1'});
+</script>
+</body></html>
